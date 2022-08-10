@@ -163,5 +163,4 @@ After you have cloned Habitica's repository, you will be in the develop branch b
 
     Then, the external ip address will be printed in the workflow and can be used to access the application, prometheus and grafana at their respective ports. 
 
-   <img width="1436" alt="image" src="https://user-images.githubusercontent.com/40739455/184041383-6874ed7a-22e6-4e21-80c9-4c91c5cf1b3a.png">
-
+   <img width="1431" alt="image" src="https://user-images.githubusercontent.com/40739455/184042190-8b56f6d9-4611-47ff-bdfb-b0437c13b275.png">
