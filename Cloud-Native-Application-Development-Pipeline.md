@@ -112,6 +112,10 @@ After you have cloned Habitica's repository, you will be in the develop branch b
 
      The idea of blue-green pipeline is that instead of having just one production environment, there are two identical ones: blue and green. They take turns actively running the service. A new version is deployed to the environment that is not currently active. Only after the service successfully starts up there and passes all health checks is that environment marked as active. The old active environment is then stopped and prepared to receive the next deployment. We are using _**nginx**_ for this pipeline. 
 
+     
+     <img width="400" alt="image" src="https://user-images.githubusercontent.com/40739455/183808638-adfe1b50-a251-41c6-af11-157d2cf1e26a.png">
+
+
      In the top directory of the project, there are two docker-compose files. _docker-compose.blue.yml_ and _docker-compose.green.yml_. These files use different versions of the docker image to build the application. Since we have changed only the client side code, the client service is added to the _docker-compose.green.yml_ under the same _habitica_ network. 
 
      Next we have also added _docker-compose.nginx.yml_ that routes the requests from blue to green app version or vice versa. This is configured in _nginx-conf.d/habitica.conf_ where it listens to port 80 and routes the requests to client:8080 or client-green:8080. When the new app is ready we can send the Nginx container a SIGHUP signal. This will make it re-read the configuration and restart itself without dropping any requests.
@@ -122,8 +126,12 @@ After you have cloned Habitica's repository, you will be in the develop branch b
 
     The difference between the two versions is the change in background color of the habitica homepage. First, we start the blue version containers, followed by the nginx container. Then we change the habitica.conf to route to `http://client-green:8080;` and run the above docker command. Now hit the same endpoint which is `http://localhost:3030`. We would be able to see the change in the background color as below:
 
-   <img width="1440" alt="image" src="https://user-images.githubusercontent.com/40739455/183803198-ea907650-30b5-4eb4-9eaf-f0067a3088cb.png">
-   <img width="1436" alt="image" src="https://user-images.githubusercontent.com/40739455/183804207-b1124d84-6682-438c-9b4c-70a5c75ece83.png">
+   <img width="500" alt="image" src="https://user-images.githubusercontent.com/40739455/183803198-ea907650-30b5-4eb4-9eaf-f0067a3088cb.png">
+   <img width="500" alt="image" src="https://user-images.githubusercontent.com/40739455/183804207-b1124d84-6682-438c-9b4c-70a5c75ece83.png">
+
+  
+    Then bring all the containers down one by one.
+
 
 
 
