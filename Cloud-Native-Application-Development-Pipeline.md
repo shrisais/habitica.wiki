@@ -120,6 +120,11 @@ After you have cloned Habitica's repository, you will be in the develop branch b
     docker kill -s HUP habitica-nginx-1 
     ```
 
-     
+    The difference between the two versions is the change in background color of the habitica homepage. First, we start the blue version containers, followed by the nginx container. Then we change the habitica.conf to route to `http://client-green:8080;` and run the above docker command. Now hit the same endpoint which is `http://localhost:3030`. We would be able to see the change in the background color as below:
+
+   <img width="1440" alt="image" src="https://user-images.githubusercontent.com/40739455/183803198-ea907650-30b5-4eb4-9eaf-f0067a3088cb.png">
+   <img width="1436" alt="image" src="https://user-images.githubusercontent.com/40739455/183804207-b1124d84-6682-438c-9b4c-70a5c75ece83.png">
+
+
 
 
