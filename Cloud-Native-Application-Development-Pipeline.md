@@ -69,9 +69,9 @@ After you have cloned Habitica's repository, you will be in the develop branch b
 
     Similarly, hitting the ports 9090 and 9095 will show the prometheus and grafana respectively.
   
-    <img width="500" alt="image" src="https://user-images.githubusercontent.com/40739455/183763804-7a1ece7a-24ea-4057-9f4c-662565fa400a.png">
+    <img width="480" alt="image" src="https://user-images.githubusercontent.com/40739455/183763804-7a1ece7a-24ea-4057-9f4c-662565fa400a.png">
 
-    <img width="490" alt="image" src="https://user-images.githubusercontent.com/40739455/183763706-dc0ec48f-1cfe-4191-8a6c-d7811fb85b52.png">
+    <img width="470" alt="image" src="https://user-images.githubusercontent.com/40739455/183763706-dc0ec48f-1cfe-4191-8a6c-d7811fb85b52.png">
 
 
 * ###  Static code analysis 
