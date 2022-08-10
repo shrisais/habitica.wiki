@@ -109,6 +109,19 @@ After you have cloned Habitica's repository, you will be in the develop branch b
     Since we have the app only running in our local, we will launch an Nginx container listening on port 8080. Then we will scan it at the localhost address where we have our app running. This also requires authentication, HAWK_API_KEY, to be added to the repository secrets which is obtained during setup in the StackHawk. 
 
 
+* ###  Persistent data in shared DB cluster
+  
+      We are using Mongo DB for storing persistent data, A shared DB can be achieved by using replica sets in Mongo DB which is a group of mongod processes that maintain the same data set. Replica sets provide redundancy and high availability, and are the basis for all production deployments. The docker-compose file containing the configurations for 3 replica sets are added to _docker-compose.shared.yml_ in the top directory. Once the containers are started, we can see that the mongo-init container starts and executes the command to add the instances to the same replica set and immediately exits. 
+
+   <img width="1024" alt="image" src="https://user-images.githubusercontent.com/40739455/184006928-d7004bf1-1a2f-4e19-bb7c-dcedd2d6f600.png">
+
+    Now one of three mongo instances will become the primary and the others will be secondary. This can verified by executing the commands in the docker containers as below:
+
+    <img width="400" alt="image" src="https://user-images.githubusercontent.com/40739455/184007968-35b26be6-4b0d-4600-abbb-88a5f76189e0.png">
+    <img width="400" alt="image" src="https://user-images.githubusercontent.com/40739455/184008111-c5e241aa-1f02-411a-b291-bcd83bc2dbb3.png">
+
+
+
 
 * ###  Blue-green pipeline
 
