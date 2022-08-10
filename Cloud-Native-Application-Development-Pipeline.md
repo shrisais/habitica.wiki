@@ -118,7 +118,7 @@ After you have cloned Habitica's repository, you will be in the develop branch b
     Now one of three mongo instances will become the primary and the others will be secondary. This can verified by executing the commands in the docker containers as below:
 
     <img width="400" alt="image" src="https://user-images.githubusercontent.com/40739455/184007968-35b26be6-4b0d-4600-abbb-88a5f76189e0.png">
-    <img width="400" alt="image" src="https://user-images.githubusercontent.com/40739455/184008111-c5e241aa-1f02-411a-b291-bcd83bc2dbb3.png">
+    <img width="420" alt="image" src="https://user-images.githubusercontent.com/40739455/184008111-c5e241aa-1f02-411a-b291-bcd83bc2dbb3.png">
 
 
 
