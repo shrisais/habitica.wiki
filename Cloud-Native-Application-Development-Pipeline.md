@@ -88,8 +88,37 @@ After you have cloned Habitica's repository, you will be in the develop branch b
 
     Dynamic Application Security Testing (DAST) is a procedure that actively investigates running applications with penetration tests to detect possible security vulnerabilities. 
 
+    For this project, _**StackHawk**_ is used as dynamic application and API security testing tool. The GitHub account can be used to create an account with StackHawk. Once signed in, clicking on _Add an app_ will automatically walk you through the next steps. The StackHawk CLI is a light weight tool to run scans, as well as provides commands to validate _stackhawk.yml_ files. 
+
+    ``` bash
+    # authenticate with your apikey
+    hawk init
+    # start hawkscan
+    hawk scan
+
+    ```
+
+    The first scan on the project may take a while and report the results in [https://app.stackhawk.com/scans](https://app.stackhawk.com/scans) 
+    
+    <img width="500" alt="image" src="https://user-images.githubusercontent.com/40739455/183799434-68751eb6-ce2b-49a2-940b-725c7d43ec2f.png">
+
+    Alternatively, this tool can also be set up via GitHub Actions. _hawkscan.yml_ file under _.github/workflows_ is configured for triggering the analysis on push or pull request to the develop branch. This is a minimal configuration file pointing to the dev env. 
+
+    Since we have the app only running in our local, we will launch an Nginx container listening on port 8080. Then we will scan it at the localhost address where we have our app running. This also requires authentication, HAWK_API_KEY, to be added to the repository secrets which is obtained during setup in the StackHawk. 
 
 
+
+* ###  Blue-green pipeline
+
+     The idea of blue-green pipeline is that instead of having just one production environment, there are two identical ones: blue and green. They take turns actively running the service. A new version is deployed to the environment that is not currently active. Only after the service successfully starts up there and passes all health checks is that environment marked as active. The old active environment is then stopped and prepared to receive the next deployment. We are using _**nginx**_ for this pipeline. 
+
+     In the top directory of the project, there are two docker-compose files. _docker-compose.blue.yml_ and _docker-compose.green.yml_. These files use different versions of the docker image to build the application. Since we have changed only the client side code, the client service is added to the _docker-compose.green.yml_ under the same _habitica_ network. 
+
+     Next we have also added _docker-compose.nginx.yml_ that routes the requests from blue to green app version or vice versa. This is configured in _nginx-conf.d/habitica.conf_ where it listens to port 80 and routes the requests to client:8080 or client-green:8080. When the new app is ready we can send the Nginx container a SIGHUP signal. This will make it re-read the configuration and restart itself without dropping any requests.
+
+    ``` bash
+    docker kill -s HUP habitica-nginx-1 
+    ```
 
      
 
