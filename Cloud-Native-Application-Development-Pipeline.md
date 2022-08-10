@@ -157,8 +157,11 @@ After you have cloned Habitica's repository, you will be in the develop branch b
 
     In this section, we will deploy the docker containers with Prometheus & Grafana in Google Cloud Platform. This will require a new project added and a service account set up in GCloud. A Service Account is a special kind of account used by an application (Terraform in this case) to make authorized API calls. Generate a key for the service account and store it under GOOGLE_CREDENTIALS in GitHub repository secrets. Also a storage bucket has to be created to store the terraform state files.
 
-    The files _terraform-start.yml_ and _terraform-stop.yml_ can be used to trigger deployment and destruction of the infrastructure respectively. Once the infrastructure is all set up, the external ip address will be printed in the workflow and can be used to access the application, prometheus and grafana at their respective ports as shown above. 
+    The files _terraform-start.yml_ and _terraform-stop.yml_ can be used to trigger deployment and destruction of the infrastructure respectively. Once the infrastructure is all set up, the compute engine API panel will show the CPU utilization as below. 
 
+    <img width="461" alt="image" src="https://user-images.githubusercontent.com/40739455/184041191-f7f20edc-6f65-489e-9576-992444899cf7.png">
 
+    Then, the external ip address will be printed in the workflow and can be used to access the application, prometheus and grafana at their respective ports. 
 
+   <img width="1436" alt="image" src="https://user-images.githubusercontent.com/40739455/184041383-6874ed7a-22e6-4e21-80c9-4c91c5cf1b3a.png">
 
